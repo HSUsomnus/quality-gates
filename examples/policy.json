@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "required_gates": ["scan"],
+  "paths": ["examples/fixture"],
+  "required_rules": ["private_marker", "secrets", "local_paths", "private_filename", "notice"],
+  "rules": {
+    "private_marker": {"type": "text", "pattern": "FORBIDDEN_DEMO_MARKER"},
+    "secrets": {"type": "sensitive", "pattern": "DEMO_SECRET_[A-Z0-9]{8}"},
+    "local_paths": {"type": "local_path", "pattern": "(?:[A-Z]:\\\\|/home/)[^\\s]+"},
+    "private_filename": {"type": "forbidden_filename", "pattern": "^private[.]txt$"},
+    "notice": {"type": "required_text", "path": "examples/fixture/notice.txt", "pattern": "PUBLIC FIXTURE"}
+  },
+  "android": {
+    "max_member_bytes": 8388608,
+    "max_total_bytes": 33554432,
+    "forbidden_patterns": ["FORBIDDEN_DEMO_MARKER"],
+    "profiles": {
+      "production": {"allow_debuggable": false, "allow_cleartext": false, "allow_user_ca": false, "require_network_config": true},
+      "test": {"allow_debuggable": true, "allow_cleartext": true, "allow_user_ca": true, "require_network_config": true}
+    }
+  }
+}

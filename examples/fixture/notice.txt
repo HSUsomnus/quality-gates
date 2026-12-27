@@ -1,0 +1,2 @@
+PUBLIC FIXTURE
+This file contains synthetic demonstration text only.
