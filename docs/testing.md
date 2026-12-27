@@ -4,7 +4,7 @@
 
 ## 環境與可重跑步驟
 
-本機：macOS、arm64、Python 3.9、官方 Android SDK aapt2 2.20，合成 APK 使用本機 SDK platform。CI：Ubuntu、Python 3.9、官方 build-tools 35.0.0、platform android-35。實際 CI 紀錄由 PR 的 `self-test` 檢查提供，包含使用的完整提交。
+本機：macOS、arm64、Python 3.9、官方 Android SDK aapt2 2.20，合成 APK 使用本機 SDK platform。CI：Ubuntu 24.04、Python 3.12、官方 build-tools 35.0.0、platform android-35。實際 CI 紀錄由 PR 的 `self-test` 檢查提供，包含使用的完整提交。workflow 固定 runner 版本，避免浮動 runner 更新後無法提供指定的 Python。
 
 ```sh
 QG_REQUIRE_AAPT2=1 python3 -B -m unittest discover -s tests -v
