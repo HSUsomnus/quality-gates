@@ -92,4 +92,4 @@ python3 -B gate.py --policy .quality-gates.json install --serial emulator-5554 -
 
 [self-test.yml](.github/workflows/self-test.yml) 安裝官方 SDK 測試環境後，測試以離線合成資料執行，強制要求真 aapt2 整合測試，不允許略過。只有 SDK 準備與 GitHub Actions 基礎設施需要網路；Python 執行與自測不出網、不讀取家目錄秘密、不連裝置。本機找不到 SDK 時，整合測試會標示 skipped；正式驗收請設定 `QG_REQUIRE_AAPT2=1`，缺工具就會失敗。
 
-詳細證據與未驗證範圍見 [測試報告](docs/testing.md)，離線步驟見 [worker-offline.md](examples/worker-offline.md)，iOS 契約見 [ios-interface.md](docs/ios-interface.md)。MIT 授權見 [LICENSE](LICENSE)。
+詳細證據與未驗證範圍見 [測試報告](docs/testing.md)，離線步驟見 [worker-offline.md](examples/worker-offline.md)，iOS 契約見 [ios-interface.md](docs/ios-interface.md)。MIT + No Claude License (MITNC-1.0) 授權見 [LICENSE](LICENSE)。
