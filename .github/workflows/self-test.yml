@@ -1,0 +1,39 @@
+name: self-test
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches-ignore: [main, dev]
+permissions:
+  contents: read
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.9'
+      - name: Prepare official Android tools
+        run: |
+          sdkmanager 'build-tools;35.0.0' 'platforms;android-35'
+          echo "AAPT2=$ANDROID_HOME/build-tools/35.0.0/aapt2" >> "$GITHUB_ENV"
+          echo "ANDROID_JAR=$ANDROID_HOME/platforms/android-35/android.jar" >> "$GITHUB_ENV"
+      - name: Offline self-tests with real aapt2
+        env:
+          QG_REQUIRE_AAPT2: '1'
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Clean example must pass
+        run: python3 -B gate.py --policy examples/policy.json all
+      - name: Synthetic violation must fail with code 1
+        run: |
+          python3 -c 'from pathlib import Path; Path("examples/fixture/reject.txt").write_text("FORBIDDEN_DEMO_MARKER", encoding="utf-8")'
+          set +e
+          python3 -B gate.py --policy examples/policy.json scan
+          gate_status=$?
+          set -e
+          python3 -c 'from pathlib import Path; Path("examples/fixture/reject.txt").unlink()'
+          test "$gate_status" -eq 1
+      - name: Whitespace check
+        run: git diff --check

@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.quality-gates.json
+*.apk
+test-evidence/
